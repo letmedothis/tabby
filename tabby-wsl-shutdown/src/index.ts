@@ -3,6 +3,7 @@ import { NgModule } from '@angular/core'
 import { CommonModule } from '@angular/common'
 import { FormsModule } from '@angular/forms'
 import { ConfigProvider } from 'tabby-core'
+import { SettingsTabProvider } from 'tabby-settings'
 
 import { WSLShutdownConfigProvider } from './config'
 import { WSLShutdownSettingsTabProvider } from './settings'

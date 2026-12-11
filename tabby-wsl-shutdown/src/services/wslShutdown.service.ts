@@ -97,7 +97,8 @@ export class WSLShutdownService {
 
     private flattenedTabs (): any[] {
         const result: any[] = []
-        for (const tab of this.app.tabs) {
+        // SplitTabComponent needs to be flattened, but BaseTabComponent does not have a getAllTabs member.
+        for (const tab of this.app.tabs as any[]) {
             if (typeof tab.getAllTabs === 'function') {
                 result.push(...tab.getAllTabs())
             } else {
