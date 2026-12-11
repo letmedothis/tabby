@@ -1,0 +1,55 @@
+h3.mb-3 WSL 自动关机
+
+.form-line
+    .header
+        .title 关闭 Tabby 时关闭 WSL
+        .description Tabby 的 WSL 终端全部结束后，自动执行 wsl --shutdown / wsl --terminate
+
+    toggle(
+        [(ngModel)]='config.store.wslShutdown.enabled',
+        (ngModelChange)='config.save()'
+    )
+
+.form-line(*ngIf='config.store.wslShutdown.enabled')
+    .header
+        .title 触发时机
+        .description 选择在什么事件发生时执行关闭命令
+    select.form-control(
+        [(ngModel)]='config.store.wslShutdown.trigger',
+        (ngModelChange)='config.save()'
+    )
+        option([ngValue]="'exit'") 关闭 Tabby 窗口时
+        option([ngValue]="'lastTab'") 关闭最后一个 WSL 标签时
+        option([ngValue]="'both'") 两者都
+
+.form-line(*ngIf='config.store.wslShutdown.enabled')
+    .header
+        .title 执行命令
+        .description "shutdown"（关机）会停止所有发行版和 WSL2 虚拟机；"terminate"（终止）只停掉 Tabby 用过的发行版
+    select.form-control(
+        [(ngModel)]='config.store.wslShutdown.mode',
+        (ngModelChange)='config.save()'
+    )
+        option([ngValue]="'shutdown'") wsl --shutdown（停止全部）
+        option([ngValue]="'terminate'") wsl --terminate（只停用过的）
+
+.form-line(*ngIf='config.store.wslShutdown.enabled && config.store.wslShutdown.mode === "shutdown"')
+    .header
+        .title 仅在用过 WSL2 发行版时执行
+        .description 避免 Tabby 里只开过 WSL1 或没开过 WSL 时也执行 wsl --shutdown
+    toggle(
+        [(ngModel)]='config.store.wslShutdown.onlyWSL2',
+        (ngModelChange)='config.save()'
+    )
+
+.form-line(*ngIf='config.store.wslShutdown.enabled')
+    .header
+        .title 关机延迟（秒）
+        .description 延迟期内重新打开 WSL 标签会自动取消本次关闭
+    input.form-control(
+        type='number',
+        min='0',
+        max='60',
+        [(ngModel)]='config.store.wslShutdown.delaySeconds',
+        (ngModelChange)='config.save()'
+    )
